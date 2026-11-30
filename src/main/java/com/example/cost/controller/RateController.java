@@ -9,7 +9,7 @@ import java.util.Map;
 
 /**
  * Shared fixed-rate overrides.
- * GET: any authenticated user. PUT / DELETE: ADMIN only (checked from the DB role).
+ * GET: public (no account needed). PUT / DELETE: ADMIN only (checked from the DB role).
  */
 @RestController
 @RequestMapping("/api/rates")

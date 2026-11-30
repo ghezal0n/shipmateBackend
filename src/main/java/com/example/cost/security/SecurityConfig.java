@@ -67,6 +67,9 @@ public class SecurityConfig {
                         // HEAD too: uptime monitors such as UptimeRobot use it by default
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers(HttpMethod.HEAD, "/api/health").permitAll()
+                        // Anyone (even without an account) can read the rates to run a
+                        // calculation; only admins can change them.
+                        .requestMatchers(HttpMethod.GET, "/api/rates").permitAll()
                         .requestMatchers(HttpMethod.PUT, "/api/rates/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/rates/**").hasRole("ADMIN")
                         .anyRequest().authenticated()

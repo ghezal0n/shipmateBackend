@@ -54,8 +54,19 @@ class RateControllerSecurityTest {
 
     private static final String BODY = "{\"antwerp\":{\"thcOrigin\":210.0}}";
 
-    @Test void getWithoutTokenIs401() throws Exception {
-        mvc.perform(get("/api/rates")).andExpect(status().isUnauthorized());
+    @Test void anyoneCanReadWithoutAccount() throws Exception {
+        mvc.perform(get("/api/rates")).andExpect(status().isOk());
+    }
+
+    @Test void anonymousCannotWriteOrReset() throws Exception {
+        mvc.perform(put("/api/rates").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(delete("/api/rates")).andExpect(status().isUnauthorized());
+    }
+
+    @Test void invalidTokenCanStillRead() throws Exception {
+        mvc.perform(get("/api/rates").header("Authorization", "Bearer not-a-valid-token"))
+                .andExpect(status().isOk());
     }
 
     @Test void userCanRead() throws Exception {
