@@ -14,6 +14,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -34,7 +35,13 @@ class HealthControllerTest {
     }
 
     @Test
-    void onlyGetIsPublic() throws Exception {
+    void headIsPublic() throws Exception {
+        // UptimeRobot checks with HEAD by default
+        mvc.perform(head("/api/health")).andExpect(status().isOk());
+    }
+
+    @Test
+    void otherMethodsStayProtected() throws Exception {
         mvc.perform(post("/api/health")).andExpect(status().isUnauthorized());
     }
 }
