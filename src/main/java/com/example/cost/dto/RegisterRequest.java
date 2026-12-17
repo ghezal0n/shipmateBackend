@@ -43,7 +43,6 @@ public class RegisterRequest {
         return "RegisterRequest{" +
                 "username='" + username + '\'' +
                 ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
                 '}';
     }
 }

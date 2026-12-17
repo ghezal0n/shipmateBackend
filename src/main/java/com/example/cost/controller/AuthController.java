@@ -21,19 +21,19 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public User register(@RequestBody User user) {
-        return authService.register(user);
+    public UserResponse register(@RequestBody RegisterRequest request) {
+        return authService.register(request);
     }
 
     @PutMapping("/updatePassword")
-    public User updatePassword(@AuthenticationPrincipal User user,
-                               @RequestBody UpdatePasswordRequest req) {
+    public UserResponse updatePassword(@AuthenticationPrincipal User user,
+                                       @RequestBody UpdatePasswordRequest req) {
         return authService.updatePassword(user.getEmail(), req);
     }
 
     @PutMapping("/updateInfo")
-    public User updateInfo(@AuthenticationPrincipal User user,
-                           @RequestBody UpdateUserRequest req) {
+    public UserResponse updateInfo(@AuthenticationPrincipal User user,
+                                   @RequestBody UpdateUserRequest req) {
         return authService.updateInfo(user.getEmail(), req);
     }
 }
